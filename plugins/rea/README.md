@@ -5,7 +5,7 @@ Claude Code plugin port of [morluto/rea](https://github.com/morluto/rea) — rev
 ## What it provides
 
 - **Skill** `reverse-engineer-anything`: investigation guidance for native, managed, Electron/JavaScript, packaged, firmware, and browser targets, plus AgentEnv bundle construction.
-- **MCP server** `rea`: the REA tool surface (decompilation, runtime observation, artifact inspection, evidence workflows), launched via `npx -y rea-agents@6.10.1 mcp`.
+- **MCP server** `rea`: the REA tool surface (decompilation, runtime observation, artifact inspection, evidence workflows), launched via `npx -y rea-agents@7.0.0 mcp`.
 
 The skill supplies instructions only; all analysis capability comes from the MCP server. Installing the plugin registers both — no separate `rea setup` needed for the plugin server.
 

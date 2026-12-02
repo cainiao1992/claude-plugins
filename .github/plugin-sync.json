@@ -1,0 +1,33 @@
+{
+  "description": "Maps marketplace plugins to their upstream release sources. A version is actionable only when the GitHub tag and the npm package both exist.",
+  "plugins": [
+    {
+      "name": "rea",
+      "dir": "plugins/rea",
+      "repository": "https://github.com/morluto/rea",
+      "tagPattern": "^rea-agents-(\\d+\\.\\d+\\.\\d+)$",
+      "npmPackage": "rea-agents",
+      "skillsSource": "npm",
+      "skills": [
+        {
+          "from": "skills/reverse-engineer-anything",
+          "to": "skills/reverse-engineer-anything"
+        }
+      ]
+    },
+    {
+      "name": "jshookmcp",
+      "dir": "plugins/jshookmcp",
+      "repository": "https://github.com/vmoranv/jshookmcp",
+      "tagPattern": "^(?:v|release-)(\\d+\\.\\d+\\.\\d+)$",
+      "npmPackage": "@jshookmcp/jshook",
+      "skillsSource": "git",
+      "skills": [
+        {
+          "from": "skills",
+          "to": "skills"
+        }
+      ]
+    }
+  ]
+}

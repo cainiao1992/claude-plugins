@@ -1,0 +1,60 @@
+name: Sync upstream plugins
+
+on:
+  schedule:
+    # 08:00 Asia/Shanghai (00:00 UTC)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: Plugin name to sync; leave empty to sync all
+        required: false
+        type: string
+      force:
+        description: Re-sync skills even when the plugin version is unchanged
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream-plugins
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync plugins
+        env:
+          INPUT_PLUGIN: ${{ inputs.plugin }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          args=(--commit)
+          if [ -n "$INPUT_PLUGIN" ]; then
+            args+=(--plugin "$INPUT_PLUGIN")
+          fi
+          if [ "$INPUT_FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          node .github/scripts/sync-upstream-plugins.mjs "${args[@]}"
+
+      - name: Push changes
+        if: always() && !cancelled()
+        run: git push
