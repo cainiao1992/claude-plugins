@@ -15,7 +15,9 @@
     "decompiler",
     "mcp-server"
   ],
-  "skills": "./skills",
+  "skills": [
+    "./skills/reverse-engineer-anything"
+  ],
   "mcpServers": {
     "rea": {
       "type": "stdio",
