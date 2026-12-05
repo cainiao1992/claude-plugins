@@ -16,13 +16,6 @@
     "js-hooks",
     "mcp-server"
   ],
-  "skills": [
-    "./skills/configuration",
-    "./skills/getting-started",
-    "./skills/telemetry",
-    "./skills/tool-selection",
-    "./skills/troubleshooting"
-  ],
   "icon": "./assets/jshookmcp-icon.png",
   "mcpServers": {
     "jshook": {
