@@ -6,7 +6,7 @@ A Claude Code plugin marketplace curating reverse-engineering and JavaScript-ana
 
 | Plugin | Version | What it does | License |
 |--------|---------|--------------|---------|
-| [rea](plugins/rea/) | 7.0.0 | Reverse engineer anything with agents, from app behavior down to native binaries (upstream: [morluto/rea](https://github.com/morluto/rea)) | MIT |
+| [rea](plugins/rea/) | 7.1.0 | Reverse engineer anything with agents, from app behavior down to native binaries (upstream: [morluto/rea](https://github.com/morluto/rea)) | MIT |
 | [jshookmcp](plugins/jshookmcp/) | 0.4.7 | MCP server for AI-assisted JavaScript analysis and security analysis — browser automation, CDP debugging, network monitoring, JS hooks, code analysis (upstream: [vmoranv/jshookmcp](https://github.com/vmoranv/jshookmcp)) | AGPL-3.0-only |
 
 ## Install
